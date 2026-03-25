@@ -31,10 +31,12 @@ h2 {
   margin: 48px 0 0 0;
 }
 
+
+
 p,
 a,
 li,
-summary {
+summary, ul {
   font-size: 1.5rem;
   margin: 0;
 }
@@ -67,7 +69,7 @@ section {
   position: absolute;
   width: 60%; /* Adjust size as needed */
   height: auto;
-  border-radius: 8px; /* Optional styling */
+  /* border-radius: 8px;  */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional shadow */
 }
 
