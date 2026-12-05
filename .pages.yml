@@ -1,0 +1,37 @@
+# Pages CMS configuration for the Game Labs static site.
+# The site is hand-written HTML at the repository root, with images in imgs/.
+
+media:
+  input: imgs
+  output: imgs
+
+content:
+  - name: site
+    label: Site pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: index.html
+      - name: archive
+        label: Archive
+        type: file
+        path: archive.html
+
+  - name: labs
+    label: Game labs
+    type: group
+    items:
+      - name: gamelab1
+        label: "Game Lab #1 - October 2024"
+        type: file
+        path: gamelab1.html
+      - name: gamelab3
+        label: "Game Lab #3 - September 2025"
+        type: file
+        path: gamelab3.html
+      - name: gamelab4
+        label: "Game Lab #4 - October 2025"
+        type: file
+        path: gamelab4.html

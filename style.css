@@ -116,7 +116,7 @@ section {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional shadow */
 }
 
-/* Position each image scattered and stacked */
+Position each image scattered and stacked
 .imgs img:nth-child(1) {
   top: 10%;
   left: 20%;
