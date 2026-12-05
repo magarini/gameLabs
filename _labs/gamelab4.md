@@ -20,3 +20,4 @@ images:
   - src: imgs/Screenshot 2026-03-25 194745.png
     alt: screenshot from doc of game description
 ---
+we met again to playtest it
