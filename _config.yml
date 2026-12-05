@@ -1,0 +1,13 @@
+# Jekyll settings, used by GitHub Pages when it builds the site.
+collections:
+  labs:
+    output: true
+    # _labs/gamelab4.md is served as gamelab4.html, the same URL as before.
+    permalink: /:name:output_ext
+
+defaults:
+  - scope:
+      path: ""
+      type: labs
+    values:
+      layout: lab

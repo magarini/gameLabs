@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -11,9 +13,10 @@
 
     <section>
       <h1>Archive</h1>
-      <a href="gamelab4.html">Game Lab #4 - October 2025</a>
-      <a href="gamelab3.html">Game Lab #3 - September 2025</a>
-      <a href="gamelab1.html">Game Lab #1 - October 2024</a>
+      {% assign labs = site.labs | sort: "date" | reverse %}
+      {% for lab in labs %}
+      <a href="{{ lab.url | remove_first: "/" }}">{{ lab.title }} - {{ lab.date | date: "%B %Y" }}</a>
+      {% endfor %}
     </section>
   </body>
 </html>

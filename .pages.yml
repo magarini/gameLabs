@@ -1,37 +1,97 @@
-# Pages CMS configuration for the Game Labs static site.
-# The site is hand-written HTML at the repository root, with images in imgs/.
+# Pages CMS configuration for the Game Labs site.
+# Each game lab is a Markdown file in _labs/ that GitHub Pages (Jekyll) turns
+# into gamelabN.html using _layouts/lab.html. archive.html lists them itself.
 
 media:
   input: imgs
   output: imgs
 
 content:
-  - name: site
-    label: Site pages
-    type: group
-    items:
-      - name: home
-        label: Home
-        type: file
-        path: index.html
-      - name: archive
-        label: Archive
-        type: file
-        path: archive.html
-
   - name: labs
     label: Game labs
-    type: group
-    items:
-      - name: gamelab1
-        label: "Game Lab #1 - October 2024"
-        type: file
-        path: gamelab1.html
-      - name: gamelab3
-        label: "Game Lab #3 - September 2025"
-        type: file
-        path: gamelab3.html
-      - name: gamelab4
-        label: "Game Lab #4 - October 2025"
-        type: file
-        path: gamelab4.html
+    type: collection
+    path: _labs
+    filename: "gamelab{fields.number}.md"
+    view:
+      fields: [title, date, participants]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: number
+        label: Lab number
+        type: number
+        required: true
+        description: Used for the page address, e.g. 5 becomes gamelab5.html
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: 'For example "Game Lab #5"'
+      - name: date
+        label: Date
+        type: date
+        description: Only the month and year are shown on the page
+      - name: participants
+        label: Participants
+        type: number
+      - name: sections
+        label: Sections
+        type: object
+        list: true
+        description: Headed lists, such as Structure or Game References
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: items
+            label: Items
+            type: string
+            list: true
+            description: 'Links can be written as [text](gamelab3.html)'
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: reflections
+        label: Reflections
+        type: object
+        list: true
+        description: Each one is a collapsible block with a title
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: text
+            description: Leave a blank line between paragraphs
+      - name: images
+        label: Images
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Image
+            type: image
+          - name: alt
+            label: Description
+            type: string
+      - name: body
+        label: Notes
+        type: rich-text
+        description: Optional free text, shown under a Notes heading
+
+  - name: home
+    label: Home page
+    type: file
+    path: index.html
